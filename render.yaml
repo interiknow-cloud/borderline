@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: borderline
+    runtime: node
+    plan: free
+    buildCommand: echo ready
+    startCommand: node borderline-server.cjs
