@@ -955,4 +955,81 @@ function lighten(svg,px){const v=svg.viewBox.baseVal,w=svg.clientWidth||px;if(!v
 const thumbs=()=>document.querySelectorAll('#app button svg').forEach(s=>lighten(s,160));
 const m=menu;menu=function(...a){m(...a);thumbs()};
 const dm=drawMap;drawMap=function(...a){dm(...a);const s=document.querySelector('#app .map');if(s)lighten(s,900)};
-new MutationObserver(()=>requestAnimationFrame(thumbs)).observe(document.getElementById('app'),{childList:true,subtree:false});thumbs()})()</script></body></html>
+new MutationObserver(()=>requestAnimationFrame(thumbs)).observe(document.getElementById('app'),{childList:true,subtree:false});thumbs()})()</script><style id="borderline-access-style">
+.site-links{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;padding:18px 12px 26px;color:var(--mut);font-size:.85rem}
+.site-links button{background:transparent;border:0;padding:4px;color:var(--mut);text-decoration:underline;text-underline-offset:3px;box-shadow:none}
+#bl-policy{max-width:min(620px,calc(100vw - 32px));max-height:85vh;overflow:auto;line-height:1.55}
+#bl-policy h2,#bl-policy h3{text-align:left}
+#bl-policy a{color:var(--acc);text-decoration:underline}
+#bl-policy p,#bl-policy li{font-size:1rem}
+#bl-access{border:1px solid var(--line);border-radius:10px;margin:14px 0;padding:10px 14px}
+#bl-access legend{font-weight:700;padding:0 5px}
+#bl-access p{font-size:.85rem;color:var(--mut);margin:5px 0}
+:focus-visible{outline:3px solid var(--acc)!important;outline-offset:3px!important}
+:root:not(#_)[data-vision="blue"]{--acc:light-dark(#174e86,#87caff);--c0:light-dark(#47698c,#315c83);--c1:light-dark(#7899b9,#5995c5);--c2:light-dark(#bd7938,#ffc078);--c3:light-dark(#fff5df,#fff0ce)}
+:root:not(#_)[data-vision="purple"]{--acc:light-dark(#66348a,#d4a9ff);--c0:light-dark(#705888,#604777);--c1:light-dark(#a17cb6,#a47ac7);--c2:light-dark(#a56c15,#ffcd65);--c3:light-dark(#fff5df,#fff0ce)}
+:root:not(#_)[data-vision="mono"]{--acc:light-dark(#252525,#fff);--c0:light-dark(#565656,#555);--c1:light-dark(#808080,#888);--c2:light-dark(#aaa,#bbb);--c3:light-dark(#eee,#fff)}
+:root[data-vision]:not([data-vision="default"]) .map .hit{stroke:var(--ink)!important;stroke-width:3!important;stroke-dasharray:none!important}
+:root[data-vision]:not([data-vision="default"]) .map .miss{stroke:var(--ink)!important;stroke-width:3!important;stroke-dasharray:5 4!important;fill:var(--land)!important}
+:root[data-vision]:not([data-vision="default"]) .map .key{stroke:var(--ink)!important;stroke-width:3!important;stroke-dasharray:2 3!important}
+:root:not(#_)[data-contrast="high"]{--line:var(--ink);--mut:var(--ink)}
+:root[data-contrast="high"] button,:root[data-contrast="high"] input,:root[data-contrast="high"] select{border-width:2px!important}
+@media(forced-colors:active){button:focus-visible{outline:3px solid Highlight!important}}
+</style>
+<footer class="site-links" aria-label="Site information">
+<button type="button" data-bl-policy="privacy">Privacy policy</button>
+<button type="button" data-bl-policy="cookies">Cookie policy</button>
+<button type="button" data-bl-policy="access">Accessibility</button>
+</footer>
+<dialog id="bl-policy" aria-labelledby="bl-policy-title">
+<h2 id="bl-policy-title"></h2><div id="bl-policy-content"></div>
+<form method="dialog" class="row"><button class="go">Close</button></form>
+</dialog>
+<script>
+(()=>{
+const policies={
+privacy:['Privacy policy',`
+<p>Borderline is a geography game. This notice describes how this website handles information when you play.</p>
+<h3>Information used</h3>
+<p>Your theme, sound and other preferences are saved in your browser. Solo play does not require an account. If you use multiplayer, the server receives the display name you choose, party code, game settings, score and match status. Other players in the party can see player names and scores. Choose a nickname and avoid entering personal information.</p>
+<p>Like other hosted websites, the hosting provider may process connection information such as IP addresses and request logs to operate the service. Borderline is hosted by Render. See <a href="https://render.com/privacy" target="_blank" rel="noopener noreferrer">Render’s privacy policy</a> for its practices.</p>
+<h3>Use and retention</h3>
+<p>Party information is used to run matches. Rooms are held in server memory, removed when empty or after approximately three hours without activity, and lost when the server restarts. Hosting logs may be retained separately by the provider. Browser preferences remain until you clear site data or change them.</p>
+<h3>Sharing and choices</h3>
+<p>Party details are shared with participants through the game. The game code does not include advertising or analytics trackers. You can play solo, leave a party, or clear this site’s browser data. Depending on where you live, you may have rights to access, correct, delete or object to processing of personal information.</p>
+<h3>Contact</h3>
+<p>For general privacy questions, contact the operator through the <a href="https://github.com/interiknow-cloud/borderline/issues" target="_blank" rel="noopener noreferrer">Borderline project’s issue page</a>. Do not post personal information or party codes publicly.</p>`],
+cookies:['Cookie policy',`
+<p>Borderline uses browser local storage to remember settings such as theme, music volume and accessibility preferences. These settings stay on your device until you clear site data.</p>
+<p>The game itself does not set advertising or analytics cookies or offer tracking cookies. Multiplayer requests use a party code and a temporary player identifier to keep the match running. The hosting provider may process technical request information as described in the <a href="https://render.com/privacy" target="_blank" rel="noopener noreferrer">Render privacy policy</a>.</p>
+<p>You can remove saved preferences using your browser’s site-data controls. If optional tracking is added in the future, this notice and any required consent controls will need to be updated first.</p>`],
+access:['Accessibility',`
+<p>Open Settings to choose a color-vision palette, higher contrast and text size. You can also turn off animations and adjust audio. The color-vision options add distinct map outlines to help distinguish results.</p>
+<p>Use Tab to move between controls and Enter or Space to activate buttons. Some map and 3D activities use pointer gestures. If you encounter a barrier, you can report it through the <a href="https://github.com/interiknow-cloud/borderline/issues" target="_blank" rel="noopener noreferrer">project issue page</a>. Please avoid sharing personal information in public reports.</p>`]
+};
+const dialog=document.getElementById('bl-policy');
+document.querySelectorAll('[data-bl-policy]').forEach(b=>b.addEventListener('click',()=>{
+ const [title,body]=policies[b.dataset.blPolicy];
+ document.getElementById('bl-policy-title').textContent=title;
+ document.getElementById('bl-policy-content').innerHTML=body;
+ dialog.showModal();
+}));
+const dlg=document.getElementById('dlg');
+const field=document.createElement('fieldset');field.id='bl-access';
+field.innerHTML='<legend>Accessibility</legend><label>Color vision<select id="bl-vision"><option value="default">Theme colors</option><option value="blue">Blue and orange</option><option value="purple">Purple and yellow</option><option value="mono">Monochrome</option></select></label><label>High contrast<input type="checkbox" id="bl-contrast"></label><p>Color-vision palettes also use different map outlines for results. Text size and animations can be adjusted above.</p>';
+dlg.querySelector('form').before(field);
+let pref={vision:'default',contrast:false};
+try{Object.assign(pref,JSON.parse(localStorage.getItem('borderline-access-v1')||'{}'))}catch{}
+const vision=field.querySelector('select'),contrast=field.querySelector('input');
+if(!['default','blue','purple','mono'].includes(pref.vision))pref.vision='default';
+vision.value=pref.vision;contrast.checked=!!pref.contrast;
+function applyAccess(){
+ const root=document.documentElement;
+ root.dataset.vision=vision.value;root.dataset.contrast=contrast.checked?'high':'normal';
+ try{localStorage.setItem('borderline-access-v1',JSON.stringify({vision:vision.value,contrast:contrast.checked}))}catch{}
+}
+vision.addEventListener('change',applyAccess);contrast.addEventListener('change',applyAccess);applyAccess();
+})();
+</script>
+
+</body></html>
